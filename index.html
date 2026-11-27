@@ -346,6 +346,23 @@ table.score td:last-child{font:400 26px var(--display);color:var(--accent)}
 .answers.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .answers.opts button{font:400 20px var(--display);text-transform:none;letter-spacing:0}
 
+/* session IV */
+.talk li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.talk b{font:500 12px var(--body);text-transform:uppercase;letter-spacing:.16em}
+.admock{border:1px solid var(--ink);outline:1px solid var(--line);outline-offset:-7px;padding:clamp(22px,4vw,40px);max-width:680px;margin:0 auto;text-align:center;background:var(--paper)}
+.admock .brand{font:500 11px var(--body);text-transform:uppercase;letter-spacing:.24em;color:var(--muted);margin-bottom:14px}
+.clause{display:inline;font:400 clamp(20px,2.4vw,27px)/1.6 var(--display);cursor:pointer;padding:2px 4px;border-radius:2px;transition:background .15s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.clause:hover{background:var(--mark)}
+.clause[aria-pressed="true"]{background:var(--mark);text-decoration:underline 1.5px var(--accent);text-underline-offset:5px}
+.clause.hit{background:var(--b3);color:var(--onblock);text-decoration:none}
+.clause.miss{outline:1.5px dashed var(--accent);outline-offset:2px;background:none}
+.clause.false{background:var(--b2);color:var(--onblock);text-decoration:line-through 1.5px var(--onblock)}
+.findings{list-style:none;margin:22px auto 0;padding:0;max-width:680px;display:grid;gap:0;border-top:1px solid var(--ink)}
+.findings li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.findings b{font:500 11px var(--body);text-transform:uppercase;letter-spacing:.16em;padding-top:4px}
+.findings .ok b{color:var(--muted)}.findings .bad b{color:var(--accent)}
+.riskbar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+
 /* interactive cover */
 .side-btn{background:none;border:0;padding:8px;color:var(--ink);cursor:pointer;display:grid;justify-items:center;gap:14px}
 .side-btn .sc,.side-btn .orn{transition:color .2s}
@@ -493,7 +510,7 @@ table.score td:last-child{font:400 26px var(--display);color:var(--accent)}
         <p class="script">six guest sessions</p>
         <span class="rule"></span>
         <p class="sc">Autumn 2026</p>
-        <a class="cta" href="#session3">Open the latest session</a>
+        <a class="cta" href="#session4">Open the latest session</a>
       </div>
     </div>
     <button type="button" class="side side-btn" id="dialNext" aria-label="Next card">
@@ -508,9 +525,9 @@ table.score td:last-child{font:400 26px var(--display);color:var(--accent)}
     <p class="cap">( Turn the dial: tap a numeral, the arrows, or swipe the oval )</p>
   </div>
   <nav class="tally" id="tally" aria-label="The journal so far">
-    <a href="#session3"><b data-k="sessions">3</b><span>of 6 sessions written</span></a>
-    <a href="#s3-notes"><b data-k="notes">32</b><span>field notes</span></a>
-    <a href="#lab"><b data-k="levels">0</b><span>of 9 levels cleared</span></a>
+    <a href="#session4"><b data-k="sessions">4</b><span>of 6 sessions written</span></a>
+    <a href="#s4-notes"><b data-k="notes">43</b><span>field notes</span></a>
+    <a href="#lab"><b data-k="levels">0</b><span>of 11 levels cleared</span></a>
   </nav>
 
   <!-- INTRO -->
@@ -522,9 +539,9 @@ table.score td:last-child{font:400 26px var(--display);color:var(--accent)}
     <div>
       <p class="script">a note before we begin</p>
       <h2 class="caps">A journal of the rooms I sat in</h2>
-      <p class="just">This journal collects the six guest sessions in my Digital Platforms class at ESSEC. Each session has its own tab with what the speakers taught, my notes and reflection, and a game in the lab. Session I was vibe coding with LaunchLab, where we went from a written idea to a live website in one afternoon. In Session II, Nick Goh showed how to turn Claude into a full marketing team, and in Session III, Cindy Leong, LinkedIn’s Head of Scaled Agency Development for APAC, took us from SEO to GEO and inside the media plan.</p>
-      <div class="speak"><span class="cap">Latest:</span><span class="cap">Session III · Cindy Leong · LinkedIn</span></div>
-      <a class="ulink" href="#session3">Read the latest session</a>
+      <p class="just">This journal collects the six guest sessions in my Digital Platforms class at ESSEC. Each session has its own tab with what the speakers taught, my notes and reflection, and a game in the lab. Session I was vibe coding with LaunchLab, where we went from a written idea to a live website in one afternoon. In Session II, Nick Goh showed how to turn Claude into a full marketing team, and in Session III, Cindy Leong, LinkedIn’s Head of Scaled Agency Development for APAC, took us from SEO to GEO and inside the media plan. In Session IV, Vitaliy Nechaev, Head of ASEAN at Cape, shared how to start a career in Asia and where to look for opportunity.</p>
+      <div class="speak"><span class="cap">Latest:</span><span class="cap">Session IV · Vitaliy Nechaev · Cape</span></div>
+      <a class="ulink" href="#session4">Read the latest session</a>
     </div>
   </section>
 
@@ -535,7 +552,7 @@ table.score td:last-child{font:400 26px var(--display);color:var(--accent)}
       <li><a href="#session1" data-peek="img-s1"><span class="rn">I</span><span class="t">Vibe coding</span><span class="dots"></span><span class="tag">LaunchLab · Read</span></a></li>
       <li><a href="#session2" data-peek="img-s2"><span class="rn">II</span><span class="t">The AI marketing team</span><span class="dots"></span><span class="tag">Nick Goh · Read</span></a></li>
       <li><a href="#session3" data-peek="img-s3"><span class="rn">III</span><span class="t">From SEO to GEO</span><span class="dots"></span><span class="tag">Cindy Leong · Read</span></a></li>
-      <li><a href="#session4"><span class="rn">IV</span><span class="t muted">Session four</span><span class="dots"></span><span class="tag">Coming soon</span></a></li>
+      <li><a href="#session4"><span class="rn">IV</span><span class="t">Where the crowd isn’t</span><span class="dots"></span><span class="tag">Vitaliy Nechaev · Read</span></a></li>
       <li><a href="#session5"><span class="rn">V</span><span class="t muted">Session five</span><span class="dots"></span><span class="tag">Coming soon</span></a></li>
       <li><a href="#session6"><span class="rn">VI</span><span class="t muted">Session six</span><span class="dots"></span><span class="tag">Coming soon</span></a></li>
       <li><a href="#lab"><span class="rn">◇</span><span class="t">The lab</span><span class="dots"></span><span class="tag">Games</span></a></li>
@@ -1045,6 +1062,116 @@ table.score td:last-child{font:400 26px var(--display);color:var(--accent)}
   <p class="note-line" style="margin:0 auto 96px">Ready to test it? <a class="ulink" href="#g-stages">Play the Session III games</a></p>
 </div>
 
+<div class="panel" id="session4" data-panel="session4" hidden>
+  <section class="sopen">
+    <p class="script">session four</p>
+    <h2>Where the <em class="a">Crowd Isn’t</em></h2>
+    <p class="cap">( November 2026 · Vitaliy Nechaev · Cape )</p>
+    <nav class="subnav" aria-label="In Session IV">
+      <a href="#s4-speaker">The speaker</a><a href="#s4-career">Starting out in Asia</a><a href="#s4-business">Your own business</a><a href="#s4-cape">Cape.io</a><a href="#s4-reflection">Reflection</a><a href="#s4-notes">Field notes</a><a href="#g-risk">Games</a>
+    </nav>
+  </section>
+
+  <!-- S4 SPEAKER -->
+  <section class="sec" id="s4-speaker">
+    <div class="speaker">
+      <div>
+        <p class="script">meet the speaker</p>
+        <h2 class="name">Vitaliy Nechaev</h2>
+        <ul class="roles"><li>Head of ASEAN</li><li>Cape</li></ul>
+        <p class="sub" style="margin-top:22px">He opened with his own career journey, turned it into advice for anyone starting out in Asia, and finished with what Cape.io builds for advertisers.</p>
+        <a class="ulink" href="https://cape.io/" target="_blank" rel="noopener">Visit cape.io</a>
+      </div>
+      <div>
+        <p class="cap" style="margin-bottom:10px">( The talk, in order )</p>
+        <ol class="anns talk">
+          <li><span class="n">1</span><span><b>His career journey</b></span></li>
+          <li><span class="n">2</span><span><b>How to ask questions</b></span></li>
+          <li><span class="n">3</span><span><b>Staying in Singapore</b></span></li>
+          <li><span class="n">4</span><span><b>Hong Kong and the language barrier</b></span></li>
+          <li><span class="n">5</span><span><b>Why to be in Asia while you’re young</b></span></li>
+          <li><span class="n">6</span><span><b>Malaysia</b></span></li>
+          <li><span class="n">7</span><span><b>What if I start my own business?</b></span></li>
+          <li><span class="n">8</span><span><b>Inside Cape.io</b></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 CAREER -->
+  <section class="sec" id="s4-career">
+    <header class="sec-head">
+      <p class="script">part one</p>
+      <h2>Starting out <em class="a">in Asia</em></h2>
+      <p class="lede">Lessons from his own path, for anyone deciding where to begin a career.</p>
+    </header>
+    <div class="cols3">
+      <div><span class="rn-big">I</span><h3>Be in Asia, young</h3><p>His advice for anyone early in their career: when you are young, you need to be in Asia.</p></div>
+      <div><span class="rn-big">II</span><h3>Ask better questions</h3><p>He spent part of the session on how to ask questions, as a skill worth practising in its own right.</p></div>
+      <div><span class="rn-big">III</span><h3>Read each market</h3><p>Singapore, Hong Kong and Malaysia each work differently. In Hong Kong, employers increasingly look for native Chinese speakers because of the language barrier.</p></div>
+    </div>
+    <p class="note-line"><b>Staying in Singapore.</b> He also talked through the choice of building a career here.</p>
+  </section>
+
+  <!-- S4 BUSINESS -->
+  <section class="sec" id="s4-business">
+    <header class="sec-head">
+      <p class="script">part two</p>
+      <h2>What if I start <em class="a">my own business?</em></h2>
+    </header>
+    <p class="pull" style="margin-top:0;margin-bottom:56px">Go where the competition is thin, not where the crowd already is.</p>
+    <div class="limits">
+      <div><span class="rn-big">I</span><h3>The crowd</h3><p>Everyone is already there, so you fight for the same customers and the same attention.</p></div>
+      <div><span class="rn-big">II</span><h3>The gap</h3><p>Fewer players and needs nobody is meeting, so there is room to become the obvious choice.</p></div>
+    </div>
+  </section>
+
+  <!-- S4 CAPE -->
+  <section class="sec" id="s4-cape">
+    <header class="sec-head">
+      <p class="script">part three</p>
+      <h2>Inside <em class="a">Cape.io</em></h2>
+      <p class="lede">Cape.io automates advertising campaigns and checks them before they go live.</p>
+    </header>
+    <div class="flow" aria-label="How a campaign moves through Cape.io"><span>Creative</span><i>version</i><span>Personalised ads</span><i>check</i><span>Compliance</span><i>launch</i><span>Live in market</span></div>
+    <div class="cols3">
+      <div><h3>AI compliance checks</h3><p>Reviews scripts, storyboards and videos against advertising rules before an ad goes live. It flags each issue, explains it and links to the rule, across more than 20 markets.</p></div>
+      <div><h3>Scale with personalisation</h3><p>Connects teams, asset libraries, ad servers and DSPs, so one campaign can become many tailored versions. For KLM, Cape.io built AirMail, an AI co-pilot for customised email campaigns.</p></div>
+      <div><h3>Prices and CTAs</h3><p>The details that change in every version, such as prices and calls to action, and that have to be right before anything goes out.</p></div>
+    </div>
+    <p class="note-line"><b>Why it matters.</b> The more versions AI creates, the more there is to check. Compliance has to scale with the creative.</p>
+  </section>
+
+  <!-- S4 REFLECTION -->
+  <section class="sec" id="s4-reflection">
+    <header class="sec-head">
+      <p class="script">my reflection</p>
+      <h2>What stayed <em class="a">with me</em></h2>
+    </header>
+    <div class="reflect-grid">
+      <div>
+        <p class="dropcap just">Vitaliy’s session felt like advice from someone a few steps ahead. Before he said anything about Cape, he walked us through his own career journey and what it taught him about working across Asia. His point that you need to be in Asia when you are young stayed with me, because that is exactly where I am now.</p>
+      </div>
+      <div>
+        <p class="just">The question about starting your own business felt personal too. His answer, to go where the competition is thin rather than where the crowd already is, changes how I think about Fashion Annotations. Instead of competing with every fashion account, I can own a corner that few people cover: the business and heritage behind luxury.</p>
+        <p class="just">Cape.io tied the earlier sessions together. Nick showed AI producing creative at speed, and Cindy showed how media gets planned. Cape adds the check before anything goes live. In luxury, where one wrong price, claim or call to action can damage trust, an automatic compliance check is what makes scale safe.</p>
+      </div>
+    </div>
+    <p class="pull">Find the gap, then check every detail.</p>
+  </section>
+
+  <!-- S4 NOTES -->
+  <section class="sec" id="s4-notes">
+    <header class="sec-head">
+      <p class="script">what I learned</p>
+      <h2>Field <em class="a">notes</em></h2>
+      <p class="lede">From my notes in class. New cards save in this browser.</p>
+    </header>
+    <div class="notesmount" data-s="s04"></div>
+  </section>
+  <p class="note-line" style="margin:0 auto 96px">Ready to test it? <a class="ulink" href="#g-risk">Play the Session IV games</a></p>
+</div>
+
 <div id="soonPanels"></div>
 
 <div class="panel" id="lab" data-panel="lab" hidden>
@@ -1052,13 +1179,20 @@ table.score td:last-child{font:400 26px var(--display);color:var(--accent)}
     <header class="sec-head">
       <p class="script">play</p>
       <h2>The <em class="a">lab</em></h2>
-      <p class="lede">A set of games for each session, built from what the speakers taught. Sessions I to III are ready, and the others open after each class.</p>
-      <p class="cleared" id="clearedCount">0 of 9 levels cleared</p>
+      <p class="lede">A set of games for each session, built from what the speakers taught. Sessions I to IV are ready, and the others open after each class.</p>
+      <p class="cleared" id="clearedCount">0 of 11 levels cleared</p>
     </header>
+    <div class="labgroup">
+      <p class="cap">( Session IV · Where the crowd isn’t )</p>
+      <div class="tabs" role="group" aria-label="Session IV games">
+        <button type="button" class="gtab" aria-pressed="true" data-g="g-risk">Spot the Risk</button>
+        <button type="button" class="gtab" aria-pressed="false" data-g="g-gap">Crowd or Gap?</button>
+      </div>
+    </div>
     <div class="labgroup">
       <p class="cap">( Session III · From SEO to GEO )</p>
       <div class="tabs" role="group" aria-label="Session III games">
-        <button type="button" class="gtab" aria-pressed="true" data-g="g-stages">Plan in Order</button>
+        <button type="button" class="gtab" aria-pressed="false" data-g="g-stages">Plan in Order</button>
         <button type="button" class="gtab" aria-pressed="false" data-g="g-sp">Strategy or Plan?</button>
         <button type="button" class="gtab" aria-pressed="false" data-g="g-dayone">Day One Quiz</button>
       </div>
@@ -1133,7 +1267,16 @@ table.score td:last-child{font:400 26px var(--display);color:var(--accent)}
       <div class="game-head"><h3>Day One Quiz</h3><p>Six questions on the B2B buyer, using the numbers from the session.</p></div>
       <div id="dayoneBody"></div>
     </div>
-    <p class="cap" style="text-align:center;margin-top:30px">( Sessions IV–VI · games coming soon )</p>
+    <div class="game" id="g-risk" hidden>
+      <div class="game-head"><h3>Spot the Risk</h3><p>Be the compliance check. Tap every phrase in this ad that should be checked before it goes live, then run the check.</p></div>
+      <div id="riskBody"></div>
+    </div>
+
+    <div class="game" id="g-gap" hidden>
+      <div class="game-head"><h3>Crowd or Gap?</h3><p>Four choices. Each time, pick the option where the competition is thin, not where the crowd already is.</p></div>
+      <div id="gapBody"></div>
+    </div>
+    <p class="cap" style="text-align:center;margin-top:30px">( Sessions V–VI · games coming soon )</p>
   </section>
 </div>
 
@@ -1166,7 +1309,7 @@ addEventListener("scroll",onScroll,{passive:true});
 /* ---------- Tabs: cover, six sessions, the lab ---------- */
 const ROMAN=["I","II","III","IV","V","VI"];
 const WORDS=["one","two","three","four","five","six"];
-const READY=3; // sessions that have content so far
+const READY=4; // sessions that have content so far
 const TABS=[{id:"home",label:"Cover"},
   ...ROMAN.map((r,i)=>({id:"session"+(i+1),label:"Session "+r,soon:i>=READY})),
   {id:"lab",label:"The Lab"}];
@@ -1284,10 +1427,23 @@ const SEEDS={
     {k:"Concept",t:"Consistent ROI within a premium brand requires retaining the loyal customers. Don't always use tactical campaigns."},
     {k:"Concept",t:"CPM is an output."},
     {k:"To try",t:"Use Google Trends and Think with Google to research topics for Fashion Annotations."}
+  ],
+  s04:[
+    {k:"Concept",t:"He opened with his own career journey, then turned it into advice for starting out in Asia."},
+    {k:"Concept",t:"Learn how to ask questions well. It is a skill in its own right."},
+    {k:"Concept",t:"When you are young, you need to be in Asia."},
+    {k:"Concept",t:"Staying in Singapore: one of the career choices he talked through."},
+    {k:"Concept",t:"Hong Kong employers increasingly look for native Chinese speakers because of the language barrier."},
+    {k:"Concept",t:"Malaysia came up as another market to consider."},
+    {k:"Concept",t:"What if I start my own business? Go where the competition is thin, not where the crowd already is."},
+    {k:"Tool",t:"Cape.io runs AI-powered compliance checks on ads before they go live, and flags each issue against the rules."},
+    {k:"Tool",t:"Cape.io lets brands scale with personalisation, turning one campaign into many tailored versions."},
+    {k:"Tool",t:"Prices and CTAs are among the details that must be right in every version."},
+    {k:"To try",t:"Own the corner of fashion content that few people cover with Fashion Annotations: the business and heritage behind luxury."}
   ]
 };
-const SESSION_NAME={s01:"Session I",s02:"Session II",s03:"Session III"};
-const PH={s01:"e.g. A commit only saves locally. Nothing reaches GitHub until you push.",s02:"e.g. Run the Brief Validator in a fresh chat.",s03:"e.g. Audience insights come before channel decisions."};
+const SESSION_NAME={s01:"Session I",s02:"Session II",s03:"Session III",s04:"Session IV"};
+const PH={s01:"e.g. A commit only saves locally. Nothing reaches GitHub until you push.",s02:"e.g. Run the Brief Validator in a fresh chat.",s03:"e.g. Audience insights come before channel decisions.",s04:"e.g. Go where the competition is thin."};
 const KINDS=["Concept","Tool","Reflection","To try"];
 const noteFilter={};
 const userNotes=()=>store.get("dp-notes",[]);
@@ -1631,8 +1787,78 @@ function renderDayOne(){
   });
 }
 
+/* ---------- Session IV games ---------- */
+// Spot the Risk: a fictional ad; tap the phrases a compliance check should flag
+const CLAUSES=[
+  {t:"Maison Ardent, Eau de Nuit.",risk:false},
+  {t:"The world’s best-selling fragrance.",risk:true,why:"A superlative claim needs proof before it can run."},
+  {t:"Crafted in Grasse, France.",risk:false},
+  {t:"Now only S$89.",risk:true,why:"The price must be right in each market, and “only” implies a discount that has to be real."},
+  {t:"Free gift with every order.",risk:true,why:"“Free” needs its terms, such as a minimum spend or while stocks last."},
+  {t:"Offer ends tonight. Buy now!",risk:true,why:"An urgent call to action has to be true, or it misleads."},
+  {t:"Discover the collection in store.",risk:false}
+];
+let riskSel=new Set(), riskDone=false;
+function renderRisk(){
+  const hits=CLAUSES.filter((c,i)=>c.risk&&riskSel.has(i)).length;
+  const falses=CLAUSES.filter((c,i)=>!c.risk&&riskSel.has(i)).length;
+  const nRisk=CLAUSES.filter(c=>c.risk).length;
+  if(riskDone&&hits===nRisk&&falses===0) markCleared("risk");
+  $("#riskBody").innerHTML=`
+    <div class="admock"><p class="brand">A fictional ad, for practice</p>
+      <p>${CLAUSES.map((c,i)=>{
+        let cls="clause";
+        if(riskDone){ if(c.risk&&riskSel.has(i)) cls+=" hit"; else if(c.risk) cls+=" miss"; else if(riskSel.has(i)) cls+=" false"; }
+        return `<span class="${cls}" role="button" tabindex="0" data-i="${i}" aria-pressed="${riskSel.has(i)}">${esc(c.t)}</span>`;
+      }).join(" ")}</p>
+    </div>
+    ${riskDone
+      ?`<p class="q" style="margin-top:22px">${hits} of ${nRisk} risks caught${falses?` · ${falses} false flag${falses>1?"s":""}`:""}</p>
+        <ul class="findings">${CLAUSES.map((c,i)=>c.risk?`<li class="${riskSel.has(i)?"ok":"bad"}"><b>${riskSel.has(i)?"Caught":"Missed"}</b><span><em>${esc(c.t)}</em> ${esc(c.why)}</span></li>`:(riskSel.has(i)?`<li class="bad"><b>No issue</b><span><em>${esc(c.t)}</em> This one is fine to run as written.</span></li>`:"")).join("")}</ul>
+        <div class="riskbar"><button type="button" class="btn" id="riskAgain">Try again</button></div>`
+      :`<p class="feedback" style="text-align:center">${riskSel.size} phrase${riskSel.size===1?"":"s"} flagged</p>
+        <div class="riskbar"><button type="button" class="btn" id="riskRun">Run compliance check</button></div>`}`;
+  if(riskDone){$("#riskAgain").onclick=()=>{riskSel=new Set();riskDone=false;renderRisk()};return}
+  $$("#riskBody .clause").forEach(el=>{
+    const flip=()=>{const i=+el.dataset.i;riskSel.has(i)?riskSel.delete(i):riskSel.add(i);renderRisk();$(`#riskBody .clause[data-i="${i}"]`).focus()};
+    el.onclick=flip;
+    el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
+  });
+  $("#riskRun").onclick=()=>{riskDone=true;renderRisk()};
+}
+
+// Crowd or Gap? Four fixed rounds
+const GAP=[
+  {a:"Open another bubble tea shop on a street that already has nine.",b:"Open the first café in a new business park with nowhere to eat.",win:"b",why:"Nine shops is a crowd. The business park has customers and no one serving them yet."},
+  {a:"Launch a general fashion account posting outfit ideas.",b:"Launch an account that explains the business and heritage behind luxury brands.",win:"b",why:"Outfit ideas are crowded. Few accounts explain the strategy behind luxury, so there is room to lead."},
+  {a:"Sell ad compliance tools in fast-growing markets with few local options.",b:"Build one more AI caption writer.",win:"a",why:"Caption writers are everywhere. Growing ad spend with few tools is where the gap is."},
+  {a:"Compete for a role where native speakers of the local language are preferred.",b:"Take your languages to a market where they are rare and in demand.",win:"b",why:"Where your skills are scarce, you stand out instead of competing with everyone."}
+];
+let gi=0, gs=0, gAnswered=false;
+function renderGap(){
+  if(gi>=GAP.length){
+    const ok=gs>=3; if(ok) markCleared("gap");
+    $("#gapBody").innerHTML=`<div class="result"><p class="cap">Result</p><p class="q">${gs} of ${GAP.length}</p><p class="muted">${ok?"You can spot a gap.":"Look for the option with fewer players and an unmet need."}</p><button type="button" class="btn" id="gagain">Play again</button></div>`;
+    $("#gagain").onclick=()=>{gi=0;gs=0;renderGap()};
+    return;
+  }
+  gAnswered=false;
+  const R=GAP[gi];
+  $("#gapBody").innerHTML=`<p class="cap" style="text-align:center">Round ${gi+1} of ${GAP.length} · Which is the gap?</p>
+    <div class="vs">${["a","b"].map(k=>`<button type="button" data-k="${k}"><span class="lbl">Option ${k.toUpperCase()}</span><span class="what">${esc(R[k])}</span></button>`).join("")}</div>
+    <p class="feedback" id="gfb" aria-live="polite"></p><div id="gnext" style="text-align:center;margin-top:12px"></div>`;
+  $$("#gapBody .vs button").forEach(b=>b.onclick=()=>{
+    if(gAnswered) return; gAnswered=true;
+    const ok=b.dataset.k===R.win; if(ok) gs++;
+    $$("#gapBody .vs button").forEach(x=>{x.disabled=true;if(x.dataset.k===R.win)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+    $("#gfb").textContent=(ok?"Right. ":"That's the crowd. ")+R.why;
+    $("#gnext").innerHTML=`<button type="button" class="btn" id="gnextBtn">${gi+1<GAP.length?"Next round":"See result"}</button>`;
+    $("#gnextBtn").onclick=()=>{gi++;renderGap()};
+  });
+}
+
 /* ---------- Lab tabs & progress ---------- */
-const GAMES=["g-stages","g-sp","g-dayone","g-chain","g-who","g-score","g-prompt","g-git","g-file"];
+const GAMES=["g-risk","g-gap","g-stages","g-sp","g-dayone","g-chain","g-who","g-score","g-prompt","g-git","g-file"];
 function selectGame(id){
   if(!GAMES.includes(id)) return;
   $$(".gtab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===id)));
@@ -1641,8 +1867,8 @@ function selectGame(id){
 $$(".gtab").forEach(b=>b.onclick=()=>selectGame(b.dataset.g));
 function markCleared(id){const c=store.get("dp-cleared",[]);if(!c.includes(id)){c.push(id);store.set("dp-cleared",c)}renderCleared()}
 function renderCleared(){
-  const c=store.get("dp-cleared",[]).filter(id=>["prompt","git","file","chain","who","score","stages","sp","dayone"].includes(id));
-  $("#clearedCount").textContent=`${c.length} of 9 levels cleared`;
+  const c=store.get("dp-cleared",[]).filter(id=>["prompt","git","file","chain","who","score","stages","sp","dayone","risk","gap"].includes(id));
+  $("#clearedCount").textContent=`${c.length} of 11 levels cleared`;
   renderTally();
 }
 
@@ -1653,7 +1879,8 @@ const DIAL=[
   {name:"Session I",eyebrow:"Session I · LaunchLab",title:"Vibe Coding",script:"with Yibo, Nirvan & Rishabh",meta:"9 October 2026",href:"#session1",cta:"Open Session I"},
   {name:"Session II",eyebrow:"Session II · Yellow Pages",title:"The AI Marketing Team",script:"with Nick Goh",meta:"30 October 2026",href:"#session2",cta:"Open Session II"},
   {name:"Session III",eyebrow:"Session III · LinkedIn",title:"From SEO to GEO",script:"with Cindy Leong",meta:"November 2026",href:"#session3",cta:"Open Session III"},
-  ...["IV","V","VI"].map((r,i)=>({name:"Session "+r,eyebrow:"Session "+r,title:"Coming soon",script:"speaker to be announced",meta:"Date to be confirmed",href:"#session"+(i+4),cta:"See what's next",soon:true}))
+  {name:"Session IV",eyebrow:"Session IV · Cape",title:"Where the Crowd Isn’t",script:"with Vitaliy Nechaev",meta:"November 2026",href:"#session4",cta:"Open Session IV"},
+  ...["V","VI"].map((r,i)=>({name:"Session "+r,eyebrow:"Session "+r,title:"Coming soon",script:"speaker to be announced",meta:"Date to be confirmed",href:"#session"+(i+5),cta:"See what's next",soon:true}))
 ];
 let dialAt=0;
 function renderDial(animate){
@@ -1688,7 +1915,7 @@ addEventListener("keydown",e=>{
 // tally: sessions written, field notes, levels cleared
 function tallyValues(){
   const notes=Object.values(SEEDS).reduce((a,l)=>a+l.length,0)+userNotes().length;
-  const levels=store.get("dp-cleared",[]).filter(id=>["prompt","git","file","chain","who","score","stages","sp","dayone"].includes(id)).length;
+  const levels=store.get("dp-cleared",[]).filter(id=>["prompt","git","file","chain","who","score","stages","sp","dayone","risk","gap"].includes(id)).length;
   return {sessions:READY,notes,levels};
 }
 function renderTally(){
@@ -1730,7 +1957,8 @@ if(matchMedia("(hover: hover) and (pointer: fine)").matches){
 const LINES=[
   ["The AI writes the code. The brief is still mine to write.","Session I","#reflection"],
   ["Consumers don't see the brief. They see the creative.","Session II","#s2-reflection"],
-  ["Be on the list before they start looking.","Session III","#s3-b2b"]
+  ["Be on the list before they start looking.","Session III","#s3-b2b"],
+  ["Go where the competition is thin, not where the crowd already is.","Session IV","#s4-business"]
 ];
 {const set=(copy)=>LINES.map(([t,s,h])=>`<a href="${h}"${copy?' tabindex="-1"':""}>“${esc(t)}”<small>${s}</small></a><span class="sep" aria-hidden="true">◇</span>`).join("");
  $("#lines").innerHTML=`<div class="lines-track"><div style="display:flex">${set(false)}</div><div style="display:flex" aria-hidden="true">${set(true)}</div></div>`;}
@@ -1741,9 +1969,10 @@ $$(".notesmount").forEach(mountNotes);
 renderLab(); resetS(); renderS(); renderFile();
 renderChain(); renderWho(); renderScore();
 renderStages(); renderSP(); renderDayOne();
+renderRisk(); renderGap();
 renderCleared();
 renderDial(false);
-selectGame("g-stages");
+selectGame("g-risk");
 route(location.hash);
 </script>
 
