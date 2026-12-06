@@ -346,6 +346,27 @@ table.score td:last-child{font:400 26px var(--display);color:var(--accent)}
 .answers.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .answers.opts button{font:400 20px var(--display);text-transform:none;letter-spacing:0}
 
+/* sound + mirror */
+.soundbar{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:2px;background:var(--paper);border:1px solid var(--ink);border-radius:999px;padding:4px;box-shadow:0 6px 22px rgba(0,0,0,.10)}
+.soundbar button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:8px 13px;min-height:38px;font:500 11px var(--body);text-transform:uppercase;letter-spacing:.16em;color:var(--muted);transition:background .2s,color .2s}
+.soundbar button:hover{color:var(--ink)}
+.soundbar button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.soundbar svg{width:13px;height:13px;flex:none}
+.soundbar.playing #musicBtn svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px) rotate(-6deg)}}
+.glint{position:absolute;inset:0;pointer-events:none;clip-path:ellipse(40.5% 42% at 50% 50%);overflow:hidden;z-index:1}
+.glint::before{content:"";position:absolute;top:-25%;bottom:-25%;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);transform:skewX(-16deg)}
+.glint.go::before{animation:glint 1.15s cubic-bezier(.3,.1,.2,1)}
+@keyframes glint{to{left:135%}}
+.frame-text{z-index:2}
+.mirror-ask{display:grid;justify-items:center;gap:6px;margin-top:22px;text-align:center}
+.mirror-ask .script{font-size:clamp(22px,2.6vw,30px);color:var(--ink)}
+.mirror-q{font:italic 400 clamp(18px,2vw,22px)/1.3 var(--display);color:var(--muted);margin-bottom:10px}
+.mirror-answer{min-height:3.2em;max-width:34ch;font:italic 400 clamp(20px,2.4vw,26px)/1.3 var(--display);margin-top:12px;transition:opacity .4s}
+.mirror-answer small{display:block;font:500 11px var(--body);font-style:normal;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);margin-top:8px}
+.mirror-answer.fade{opacity:0}
+@media (max-width:600px){.soundbar .lbl{display:none}.soundbar button{padding:8px 12px}.soundbar svg{width:15px;height:15px}}
+
 /* session VI */
 @media (max-width:600px){#ladderBody .slots{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
@@ -490,6 +511,15 @@ table.score td:last-child{font:400 26px var(--display);color:var(--accent)}
   <nav class="tabsbar" id="tabsbar" aria-label="Sessions"></nav>
 </header>
 
+<div class="soundbar" id="soundbar" role="group" aria-label="Sound">
+  <button type="button" id="musicBtn" aria-pressed="false" title="Music-box music" aria-label="Music">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.5a2 2 0 1 1-1-1.73V3l8-1.5v9a2 2 0 1 1-1-1.73V4.2L6 5.3z" fill="currentColor"/></svg><span class="lbl">Music</span>
+  </button>
+  <button type="button" id="sfxBtn" aria-pressed="false" title="Sound effects" aria-label="Sound effects">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l1.4 4.6L14 7l-4.6 1.4L8 13l-1.4-4.6L2 7l4.6-1.4z" fill="currentColor"/></svg><span class="lbl">Effects</span>
+  </button>
+</div>
+
 <main class="wrap">
 
 <div class="panel" id="home" data-panel="home">
@@ -513,6 +543,7 @@ table.score td:last-child{font:400 26px var(--display);color:var(--accent)}
           <path d="M6 230 Q-2 250 6 270"/><path d="M394 230 Q402 250 394 270"/>
         </g>
       </svg>
+      <span class="glint" id="glint" aria-hidden="true"></span>
       <div class="frame-text" id="dialText" aria-live="polite">
         <p class="sc">A course journal</p>
         <span class="rule"></span>
@@ -533,6 +564,12 @@ table.score td:last-child{font:400 26px var(--display);color:var(--accent)}
   <div class="dialwrap">
     <div class="dial" id="dial" role="group" aria-label="Turn the dial to a session"></div>
     <p class="cap">( Turn the dial: tap a numeral, the arrows, or swipe the oval )</p>
+    <div class="mirror-ask">
+      <p class="script">Mirror, mirror on the wall,</p>
+      <p class="mirror-q">which lesson stayed with me most of all?</p>
+      <button type="button" class="btn ghost" id="askMirror">Ask the mirror</button>
+      <p class="mirror-answer" id="mirrorAnswer" aria-live="polite"></p>
+    </div>
   </div>
   <nav class="tally" id="tally" aria-label="The journal so far">
     <a href="#session6"><b data-k="sessions">6</b><span>of 6 sessions written</span></a>
@@ -1782,6 +1819,116 @@ const store={
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 };
 
+/* ---------- Sound: music-box music and effects, made in the browser ---------- */
+const Sound=(()=>{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  let ctx=null, master=null, wet=null, musicBus=null, timer=null, nextT=0, step=0;
+  const st={music:store.get("dp-music",false), sfx:store.get("dp-sfx",false)};
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  function ensure(){
+    if(!AC) return null;
+    if(!ctx){
+      ctx=new AC();
+      master=ctx.createGain(); master.gain.value=0.7; master.connect(ctx.destination);
+      // a soft room, so the bells shimmer like glass
+      const len=ctx.sampleRate*2.6, ir=ctx.createBuffer(2,len,ctx.sampleRate);
+      for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+      const conv=ctx.createConvolver(); conv.buffer=ir;
+      wet=ctx.createGain(); wet.gain.value=0.32; wet.connect(conv); conv.connect(master);
+      musicBus=ctx.createGain(); musicBus.gain.value=0; musicBus.connect(master); musicBus.connect(wet);
+    }
+    if(ctx.state==="suspended") ctx.resume();
+    return ctx;
+  }
+  function tone(f,t,dur,vol,type,dest){
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type||"sine"; o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(vol,t+0.006); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);
+    if(dest) g.connect(dest); else {g.connect(master); g.connect(wet);}
+    o.start(t); o.stop(t+dur+0.05);
+  }
+  function bell(m,t,dur,vol,dest){const f=hz(m);tone(f,t,dur,vol,"sine",dest);tone(f*2,t,dur*0.55,vol*0.3,"sine",dest);tone(f*3.01,t,dur*0.25,vol*0.1,"sine",dest)}
+  function noise(t,dur,vol,f0,f1){
+    const b=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const src=ctx.createBufferSource(); src.buffer=b;
+    const bp=ctx.createBiquadFilter(); bp.type="bandpass"; bp.Q.value=1.2;
+    bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    const g=ctx.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(vol,t+dur*0.35); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    src.connect(bp); bp.connect(g); g.connect(master); g.connect(wet); src.start(t); src.stop(t+dur);
+  }
+  const FX={
+    chime(t){[84,88,91].forEach((m,i)=>bell(m,t+i*0.07,1.1,0.07))},
+    page(t){noise(t,0.38,0.05,500,2600)},
+    tick(t){bell(96,t,0.25,0.035)},
+    place(t){bell(88,t,0.5,0.06)},
+    right(t){bell(79,t,0.9,0.08);bell(84,t+0.09,1.1,0.08)},
+    wrong(t){tone(233,t,0.28,0.05,"triangle");tone(196,t+0.12,0.38,0.05,"triangle")},
+    cleared(t){[72,76,79,84,88].forEach((m,i)=>bell(m,t+i*0.08,1.6,0.07))},
+    mirror(t){noise(t,0.9,0.025,1800,7000);[84,86,88,91,93,96,98,100].forEach((m,i)=>bell(m,t+0.05+i*0.055,1.4,0.04))}
+  };
+  function sfx(name){
+    if(!st.sfx||!ensure()||!FX[name]) return;
+    FX[name](ctx.currentTime+0.01);
+  }
+  // music: an original music-box lullaby over Am, F, C, E
+  const CHORDS=[
+    {arp:[69,72,76,81],bass:45},{arp:[65,69,72,77],bass:41},
+    {arp:[67,72,76,79],bass:48},{arp:[64,68,71,76],bass:40}
+  ];
+  const ORDER=[0,1,2,3,2,1,2,1];
+  const MELODY=[[0,88],[3,86],[6,84],[11,84],[13,81],[16,83],[19,84],[22,79],[27,80],[29,83],[31,88]];
+  const EIGHTH=0.42;
+  function schedule(){
+    while(nextT<ctx.currentTime+0.25){
+      const bar=Math.floor(step/8)%8, chord=CHORDS[Math.floor(bar/2)%4], i=step%8;
+      bell(chord.arp[ORDER[i]], nextT, 1.6, i===0?0.06:0.042, musicBus);
+      if(i===0&&bar%2===0) tone(hz(chord.bass),nextT,EIGHTH*16,0.05,"sine",musicBus);
+      const pos=step%32, mel=MELODY.find(x=>x[0]===pos);
+      if(mel&&Math.floor(step/32)%2===1) bell(mel[1],nextT,2.2,0.05,musicBus);
+      nextT+=EIGHTH; step++;
+    }
+  }
+  function startMusic(){
+    if(!ensure()) return;
+    musicBus.gain.cancelScheduledValues(ctx.currentTime);
+    musicBus.gain.setTargetAtTime(0.85,ctx.currentTime,0.6);
+    if(!timer){nextT=ctx.currentTime+0.1; step=0; timer=setInterval(schedule,40)}
+    $("#soundbar").classList.add("playing");
+  }
+  function stopMusic(){
+    $("#soundbar").classList.remove("playing");
+    if(!ctx||!timer) return;
+    musicBus.gain.setTargetAtTime(0,ctx.currentTime,0.3);
+    const t=timer; timer=null; setTimeout(()=>clearInterval(t),900);
+  }
+  function paint(){
+    $("#musicBtn").setAttribute("aria-pressed",String(st.music));
+    $("#sfxBtn").setAttribute("aria-pressed",String(st.sfx));
+  }
+  function init(){
+    if(!AC){$("#soundbar").hidden=true;return}
+    paint();
+    $("#musicBtn").onclick=()=>{st.music=!st.music;store.set("dp-music",st.music);paint();st.music?startMusic():stopMusic()};
+    $("#sfxBtn").onclick=()=>{st.sfx=!st.sfx;store.set("dp-sfx",st.sfx);paint();if(st.sfx)sfx("chime")};
+    // browsers only allow sound after a tap: resume the saved choice on the first one
+    const wake=()=>{removeEventListener("pointerdown",wake,true);if(st.music)startMusic();else if(st.sfx)ensure()};
+    if(st.music||st.sfx) addEventListener("pointerdown",wake,true);
+    // game feedback, from the state each game already sets
+    document.addEventListener("click",e=>{
+      const b=e.target.closest(".game button, .game .clause"); if(!b||!st.sfx) return;
+      setTimeout(()=>{
+        if(b.classList.contains("wrong")) sfx("wrong");
+        else if(b.classList.contains("right")) sfx("right");
+        else if(!b.isConnected) sfx("place");
+        else sfx("tick");
+      },0);
+    });
+  }
+  return {sfx,init};
+})();
+
 /* scroll progress */
 const bar=$("#bar");
 function onScroll(){const el=document.documentElement,max=el.scrollHeight-el.clientHeight;bar.style.transform=`scaleX(${max>0?el.scrollTop/max:0})`}
@@ -1833,6 +1980,7 @@ function route(hash){
   const panel=el?(el.dataset&&el.dataset.panel?el:el.closest("[data-panel]")):null;
   const pid=panel?panel.dataset.panel:"home";
   const changed=pid!==currentTab;
+  if(changed&&currentTab!==null) Sound.sfx("page");
   showPanel(pid);
   if(el&&el.classList&&el.classList.contains("game")){selectGame(el.id);$("#lab .sec-head").scrollIntoView({behavior:"instant",block:"start"});onScroll();return}
   if(el&&el!==panel) el.scrollIntoView({behavior:changed?"instant":"smooth",block:"start"});
@@ -2494,7 +2642,7 @@ function selectGame(id){
   GAMES.forEach(g=>$("#"+g).hidden=g!==id);
 }
 $$(".gtab").forEach(b=>b.onclick=()=>selectGame(b.dataset.g));
-function markCleared(id){const c=store.get("dp-cleared",[]);if(!c.includes(id)){c.push(id);store.set("dp-cleared",c)}renderCleared()}
+function markCleared(id){const c=store.get("dp-cleared",[]);if(!c.includes(id)){c.push(id);store.set("dp-cleared",c);setTimeout(()=>Sound.sfx("cleared"),250)}renderCleared()}
 function renderCleared(){
   const c=store.get("dp-cleared",[]).filter(id=>["prompt","git","file","chain","who","score","stages","sp","dayone","risk","gap","cite","brief","calls","tiktok","ladder"].includes(id));
   $("#clearedCount").textContent=`${c.length} of 16 levels cleared`;
@@ -2526,7 +2674,7 @@ function renderDial(animate){
   $("#dialNextLbl").textContent=next.name+" →";
   $$("#dial button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===dialAt)));
 }
-function turnDial(to){dialAt=(to+DIAL.length)%DIAL.length;renderDial(true)}
+function turnDial(to){dialAt=(to+DIAL.length)%DIAL.length;renderDial(true);Sound.sfx("chime")}
 $("#dial").innerHTML=DIAL.map((d,i)=>`<button type="button" class="${d.soon?"soon":""}" aria-label="${esc(d.name)}" aria-pressed="false">${i===0?"◇":ROMAN[i-1]}</button>`).join("");
 $$("#dial button").forEach((b,i)=>b.onclick=()=>turnDial(i));
 $("#dialPrev").onclick=()=>turnDial(dialAt-1);
@@ -2595,6 +2743,19 @@ const LINES=[
 {const set=(copy)=>LINES.map(([t,s,h])=>`<a href="${h}"${copy?' tabindex="-1"':""}>“${esc(t)}”<small>${s}</small></a><span class="sep" aria-hidden="true">◇</span>`).join("");
  $("#lines").innerHTML=`<div class="lines-track"><div style="display:flex">${set(false)}</div><div style="display:flex" aria-hidden="true">${set(true)}</div></div>`;}
 
+/* ---------- The mirror ---------- */
+let mirrorAt=-1;
+$("#askMirror").onclick=()=>{
+  mirrorAt=(mirrorAt+1)%LINES.length;
+  const [t,sess,h]=LINES[mirrorAt], ans=$("#mirrorAnswer"), gl=$("#glint");
+  dialAt=mirrorAt+1; renderDial(true);
+  Sound.sfx("mirror");
+  if(!reduce){gl.classList.remove("go"); void gl.offsetWidth; gl.classList.add("go")}
+  ans.classList.add("fade");
+  setTimeout(()=>{ans.innerHTML=`\u201C${esc(t)}\u201D<small>${esc(sess)}</small>`;ans.classList.remove("fade")},reduce?0:380);
+  $("#askMirror").textContent=mirrorAt===LINES.length-1?"Ask again from the start":"Ask the mirror again";
+};
+
 /* ---------- Boot ---------- */
 renderPrompt();
 $$(".notesmount").forEach(mountNotes);
@@ -2607,6 +2768,7 @@ renderTikTok(); renderLadder();
 renderCleared();
 renderDial(false);
 selectGame("g-tiktok");
+Sound.init();
 route(location.hash);
 </script>
 
